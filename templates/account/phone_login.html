@@ -1,0 +1,42 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>ورود با شماره تلفن</h3>
+                </div>
+                <div class="card-body">
+                    {% if messages %}  {# اگر پیام‌ای وجود داشته باشه #}
+                    <div class="messages mb-3">
+                        {% for message in messages %}  {# حلقه روی همه پیام‌ها #}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                            {{ message }}  {# نمایش متن پیام #}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post">  {# فرم ورود با تلفن #}
+                        {% csrf_token %}  {# توکن امنیتی جنگو #}
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">شماره تلفن</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="09123456789" required>  {# فیلد شماره تلفن - اجباری #}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">ارسال کد تایید</button>  {# دکمه ارسال فرم #}
+                    </form>
+                    
+                    <div class="mt-3">  {# لینک‌های اضافی #}
+                        <p><a href="{% url 'login' %}">ورود با نام کاربری و رمز عبور</a></p>  {# لینک به صفحه ورود معمولی #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

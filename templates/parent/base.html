@@ -1,0 +1,26 @@
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+<!DOCTYPE html>  {# تعریف نوع سند HTML #}
+<html lang="en">  {# تگ اصلی HTML با زبان انگلیسی #}
+
+<head>  {# بخش سربرگ سند #}
+    <meta charset="utf-8" />  {# تعریف کدگذاری کاراکترها #}
+    <title>Shop one_project</title>  {# عنوان صفحه #}
+    <!-- Favicon -->  {# آیکون سایت #}
+    <link rel="icon" type="image/x-icon" href="{% static 'assets/favicon.ico' %}" />  {# لینک آیکون سایت #}
+    <!-- Bootstrap icons -->  {# آیکون‌های بوت‌استرپ #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />  {# لینک فونت آیکون‌های بوت‌استرپ #}
+    <!-- Core theme CSS (includes Bootstrap) -->  {# فایل CSS اصلی شامل بوت‌استرپ #}
+    <link href="{% static 'css/styles.css' %}" rel="stylesheet" />  {# لینک فایل CSS اصلی #}
+</head>
+
+<body>  {# بدنه صفحه #}
+    {% include "partials/header.html" %}  {# شامل کردن هدر سایت #}
+
+    {% block content %}  {# بلاک محتوای اصلی - توسط صفحات دیگر پر می‌شه #}
+
+    {% endblock %}
+
+    {% include "partials/footer.html" %}  {# شامل کردن فوتر سایت #}
+</body>
+
+</html>

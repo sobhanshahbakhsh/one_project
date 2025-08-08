@@ -1,0 +1,187 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <h2>محصولات</h2>
+    
+    {# نمایش پیام‌های موفقیت یا خطا #}
+    {% if messages %}  {# اگر پیام‌ای وجود داشته باشه #}
+    <div class="messages mb-3">
+        {% for message in messages %}  {# حلقه روی همه پیام‌ها #}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+            {{ message }}  {# نمایش متن پیام #}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {# فرم اضافه کردن محصول - فقط برای کاربران لاگین شده #}
+    {% if user.is_authenticated %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>اضافه کردن محصول جدید</h5>
+        </div>
+        <div class="card-body">
+            {# فرم با قابلیت آپلود فایل #}
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}  {# توکن امنیتی جنگو #}
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="name">نام محصول:</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                            {# فیلد نام محصول - اجباری #}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="price">قیمت (تومان):</label>
+                            <input type="number" class="form-control" id="price" name="price" required>
+                            {# فیلد قیمت - عددی و اجباری #}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="category">دسته‌بندی:</label>
+                            <select class="form-control" id="category" name="category">
+                                <option value="">انتخاب کنید</option>
+                                {% for category in categories %}  {# حلقه روی دسته‌بندی‌ها #}
+                                <option value="{{ category.id }}">{{ category.name }}</option>
+                                {# نمایش نام دسته‌بندی و ذخیره آیدی #}
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="new_category">دسته‌بندی جدید:</label>
+                            <input type="text" class="form-control" id="new_category" name="new_category" placeholder="نام دسته‌بندی جدید">
+                            {# فیلد برای ایجاد دسته‌بندی جدید #}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="description">توضیحات:</label>
+                            <textarea class="form-control" id="description" name="description" rows="2" required></textarea>
+                            {# فیلد توضیحات - چند خطی و اجباری #}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label for="image">تصویر:</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            {# فیلد آپلود تصویر - فقط فایل‌های تصویری #}
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">اضافه کردن محصول</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+    
+    {# بخش جستجو و فیلتر #}
+    <div class="row mb-3">
+        <div class="col-md-6">
+            {# فرم جستجو #}
+            <form method="get" class="d-flex">
+                <input type="text" name="search" class="form-control me-2" placeholder="جستجو..." value="{{ request.GET.search }}">
+                {# فیلد جستجو - مقدار قبلی حفظ می‌شه #}
+                <button type="submit" class="btn btn-primary">جستجو</button>
+            </form>
+        </div>
+        <div class="col-md-6">
+            {# فیلتر بر اساس دسته‌بندی #}
+            <select class="form-control" onchange="window.location.href=this.value">
+                <option value="{% url 'product_list' %}">همه دسته‌بندی‌ها</option>
+                {% for category in categories %}  {# حلقه روی دسته‌بندی‌ها #}
+                <option value="{% url 'product_list' %}?category={{ category.id }}" 
+                        {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+                    {# اگر این دسته‌بندی انتخاب شده باشه، گزینه selected می‌شه #}
+                    {{ category.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    {# بخش نمایش محصولات #}
+    {% if products %}  {# اگر محصولی وجود داشته باشه #}
+    <div class="row">
+        {% for product in products %}  {# حلقه روی محصولات #}
+        <div class="col-md-3 mb-4">
+            <div class="card">
+                {% if product.image %}  {# اگر محصول تصویر داشته باشه #}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                {# نمایش تصویر محصول با اندازه ثابت #}
+                {% else %}
+                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <p class="text-muted">تصویر موجود نیست</p>
+                    {# نمایش پیام در صورت عدم وجود تصویر #}
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>  {# نام محصول #}
+                    <p class="card-text">{{ product.description|truncatewords:10 }}</p>
+                    {# توضیحات محصول - حداکثر 10 کلمه #}
+                    <p class="card-text"><strong>قیمت: {{ product.price }} تومان</strong></p>
+                    {# قیمت محصول #}
+                    <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">مشاهده</a>
+                    {# لینک به صفحه جزئیات محصول #}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {# صفحه‌بندی (Pagination) #}
+    {% if is_paginated %}  {# اگر صفحه‌بندی فعال باشه #}
+    <nav>
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}  {# اگر صفحه قبلی وجود داشته باشه #}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">قبلی</a>
+                {# لینک به صفحه قبلی #}
+            </li>
+            {% endif %}
+            
+            <li class="page-item active">
+                <span class="page-link">{{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+                {# نمایش شماره صفحه فعلی و تعداد کل صفحات #}
+            </li>
+            
+            {% if page_obj.has_next %}  {# اگر صفحه بعدی وجود داشته باشه #}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">بعدی</a>
+                {# لینک به صفحه بعدی #}
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    
+    {% else %}
+    <p>هیچ محصولی یافت نشد.</p>  {# پیام در صورت عدم وجود محصول #}
+    {% endif %}
+</div>
+
+{# کد JavaScript برای بهبود تجربه کاربری #}
+<script>
+// وقتی کاربر در فیلد دسته‌بندی جدید تایپ می‌کند، فیلد انتخاب دسته‌بندی را خالی کن
+document.getElementById('new_category').addEventListener('input', function() {
+    if (this.value.trim() !== '') {
+        document.getElementById('category').value = '';
+    }
+});
+
+// وقتی کاربر دسته‌بندی انتخاب می‌کند، فیلد دسته‌بندی جدید را خالی کن
+document.getElementById('category').addEventListener('change', function() {
+    if (this.value !== '') {
+        document.getElementById('new_category').value = '';
+    }
+});
+</script>
+{% endblock %}

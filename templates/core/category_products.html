@@ -1,0 +1,34 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <h2>محصولات دسته‌بندی: {{ category.name }}</h2>  {# عنوان صفحه با نام دسته‌بندی #}
+    
+    {% if products %}  {# اگر محصولی در این دسته‌بندی وجود داشته باشه #}
+        <div class="row">  {# شبکه محصولات #}
+            {% for product in products %}  {# حلقه روی محصولات این دسته‌بندی #}
+            <div class="col-md-4 mb-4">  {# هر محصول در یک ستون 4 واحدی #}
+                <div class="card">  {# کارت محصول #}
+                    {% if product.image %}  {# اگر محصول تصویر داشته باشه #}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">  {# نمایش تصویر محصول با اندازه ثابت #}
+                    {% else %}  {# اگر محصول تصویر نداشته باشه #}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <p class="text-muted">تصویر موجود نیست</p>  {# نمایش پیام عدم وجود تصویر #}
+                        </div>
+                    {% endif %}
+                    <div class="card-body">  {# بدنه کارت محصول #}
+                        <h5 class="card-title">{{ product.name }}</h5>  {# نام محصول #}
+                        <p class="card-text">{{ product.description|truncatewords:20 }}</p>  {# توضیحات محصول - حداکثر 20 کلمه #}
+                        <p class="card-text"><strong>قیمت: {{ product.price }} تومان</strong></p>  {# قیمت محصول #}
+                        <a href="{% url 'product_detail' product.id %}" class="btn btn-primary">مشاهده جزئیات</a>  {# لینک به صفحه جزئیات محصول #}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}  {# اگر محصولی در این دسته‌بندی وجود نداشته باشه #}
+        <p>هیچ محصولی در این دسته‌بندی یافت نشد.</p>  {# پیام عدم وجود محصول #}
+    {% endif %}
+</div>
+{% endblock %}

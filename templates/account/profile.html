@@ -1,0 +1,35 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>پروفایل کاربری</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">  {# نمایش اطلاعات کاربر در دو ستون #}
+                        <div class="col-md-6">  {# ستون اول - اطلاعات شخصی #}
+                            <p><strong>نام:</strong> {{ user.first_name }}</p>  {# نام کاربر #}
+                            <p><strong>نام خانوادگی:</strong> {{ user.last_name }}</p>  {# نام خانوادگی کاربر #}
+                            <p><strong>نام کاربری:</strong> {{ user.username }}</p>  {# نام کاربری #}
+                        </div>
+                        <div class="col-md-6">  {# ستون دوم - اطلاعات تماس و عضویت #}
+                            <p><strong>ایمیل:</strong> {{ user.email }}</p>  {# ایمیل کاربر #}
+                            <p><strong>شماره تلفن:</strong> {{ user.phone|default:"ثبت نشده" }}</p>  {# شماره تلفن - اگر خالی باشه "ثبت نشده" نمایش داده می‌شه #}
+                            <p><strong>تاریخ عضویت:</strong> {{ user.date_joined|date:"Y-m-d" }} ({{ user.get_jalali_date_joined }})</p>  {# تاریخ عضویت میلادی و شمسی #}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">  {# دکمه‌های عملیات #}
+                        <a href="{% url 'add_product' %}" class="btn btn-primary">اضافه کردن محصول</a>  {# لینک به صفحه اضافه کردن محصول #}
+                        <a href="{% url 'home' %}" class="btn btn-secondary">بازگشت به خانه</a>  {# لینک بازگشت به صفحه اصلی #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

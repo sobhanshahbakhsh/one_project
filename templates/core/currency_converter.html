@@ -1,0 +1,35 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>تبدیل قیمت</h3>  {# عنوان فرم تبدیل ارز #}
+                </div>
+                <div class="card-body">  {# بدنه کارت #}
+                    <form method="post">  {# فرم تبدیل ارز #}
+                        {% csrf_token %}  {# توکن امنیتی جنگو #}
+                        <div class="form-group">
+                            <label for="price_dh">قیمت (درهم):</label>
+                            <input type="number" class="form-control" id="price_dh" name="price_dh" required>  {# فیلد قیمت درهم - عددی و اجباری #}
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">تبدیل به تومان</button>  {# دکمه تبدیل ارز #}
+                    </form>
+                    
+                    {% if price_toman %}  {# اگر نتیجه تبدیل موجود باشه #}
+                    <div class="mt-4">  {# بخش نمایش نتیجه #}
+                        <div class="alert alert-success">  {# پیام موفقیت #}
+                            <strong>نتیجه:</strong><br>  {# عنوان نتیجه #}
+                            {{ price_dh }} درهم = {{ price_toman }} تومان  {# نمایش نتیجه تبدیل #}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

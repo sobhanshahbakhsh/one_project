@@ -1,0 +1,96 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>ثبت نام</h3>
+                </div>
+                <div class="card-body">
+                    {# نمایش پیام‌های خطا #}
+                    {% if messages %}  {# اگر پیام‌ای وجود داشته باشه #}
+                    <div class="messages mb-3">
+                        {% for message in messages %}  {# حلقه روی همه پیام‌ها #}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                            {{ message }}  {# نمایش متن پیام #}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    {# فرم ثبت نام #}
+                    <form method="post">
+                        {% csrf_token %}  {# توکن امنیتی جنگو #}
+                        
+                        {# فیلدهای نام و نام خانوادگی در یک ردیف #}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="first_name" class="form-label">نام</label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                    {# فیلد نام - اجباری #}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="last_name" class="form-label">نام خانوادگی</label>
+                                    <input type="text" class="form-control" id="last_name" name="last_name" required>
+                                    {# فیلد نام خانوادگی - اجباری #}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">ایمیل</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                            {# فیلد ایمیل - اجباری و با فرمت ایمیل #}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="username" class="form-label">نام کاربری</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                            {# فیلد نام کاربری - اجباری #}
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">شماره تلفن</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="09123456789">
+                            {# فیلد شماره تلفن - اختیاری #}
+                        </div>
+                        
+                        {# فیلدهای رمز عبور در یک ردیف #}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="password1" class="form-label">رمز عبور</label>
+                                    <input type="password" class="form-control" id="password1" name="password1" required>
+                                    {# فیلد رمز عبور - اجباری و مخفی #}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="password2" class="form-label">تکرار رمز عبور</label>
+                                    <input type="password" class="form-control" id="password2" name="password2" required>
+                                    {# فیلد تکرار رمز عبور - اجباری و مخفی #}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">ثبت نام</button>
+                        {# دکمه ارسال فرم #}
+                    </form>
+                    
+                    {# لینک به صفحه ورود #}
+                    <div class="mt-3">
+                        <p>قبلاً ثبت نام کرده‌اید؟ <a href="{% url 'login' %}">وارد شوید</a></p>
+                        {# لینک به صفحه ورود #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

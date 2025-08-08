@@ -1,0 +1,84 @@
+{# Navigation - منوی اصلی سایت #}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container px-4 px-lg-5">
+        <a class="navbar-brand" href="{% url 'home' %}">Shop Project</a>
+        {# لوگو و نام سایت - لینک به صفحه اصلی #}
+        
+        {# دکمه همبرگر برای موبایل #}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            {# منوی اصلی #}
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'home' %}">خانه</a>
+                    {# لینک صفحه اصلی #}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'product_list' %}">محصولات</a>
+                    {# لینک لیست محصولات #}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'blog_list' %}">وبلاگ</a>
+                    {# لینک وبلاگ #}
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'currency_converter' %}">تبدیل قیمت</a>
+                    {# لینک تبدیل ارز #}
+                </li>
+            </ul>
+            
+            {# بخش احراز هویت - دکمه‌های ورود/خروج #}
+            <div class="d-flex align-items-center me-3">
+                {% if user.is_authenticated %}  {# اگر کاربر لاگین کرده باشه #}
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ user.get_full_name|default:user.username }}
+                            {# نمایش نام کامل کاربر یا نام کاربری #}
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="{% url 'profile' %}">پروفایل</a></li>
+                            {# لینک پروفایل #}
+                            <li><a class="dropdown-item" href="{% url 'add_product' %}">اضافه کردن محصول</a></li>
+                            {# لینک اضافه کردن محصول #}
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="{% url 'logout' %}">خروج</a></li>
+                            {# لینک خروج #}
+                        </ul>
+                    </div>
+                {% else %}  {# اگر کاربر لاگین نکرده باشه #}
+                    <a href="{% url 'phone_login' %}" class="btn btn-outline-success me-2">ورود با تلفن</a>
+                    {# دکمه ورود با تلفن #}
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary me-2">ورود</a>
+                    {# دکمه ورود #}
+                    <a href="{% url 'register' %}" class="btn btn-primary">ثبت نام</a>
+                    {# دکمه ثبت نام #}
+                {% endif %}
+            </div>
+            
+            {# سبد خرید #}
+            <form class="d-flex">
+                <button class="btn btn-outline-dark" type="submit">
+                    سبد خرید
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                    {# نمایش تعداد آیتم‌های سبد خرید #}
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+{# Header - هدر اصلی سایت #}
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">فروشگاه آنلاین</h1>
+            {# عنوان اصلی سایت #}
+            <p class="lead fw-normal text-white-50 mb-0">بهترین محصولات را با بهترین قیمت خریداری کنید</p>
+            {# توضیحات سایت #}
+        </div>
+    </div>
+</header>

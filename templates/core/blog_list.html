@@ -1,0 +1,22 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <h2>وبلاگ</h2>  {# عنوان صفحه وبلاگ #}
+    
+    {% if posts %}  {# اگر پستی وجود داشته باشه #}
+        {% for post in posts %}  {# حلقه روی همه پست‌ها #}
+        <div class="card mb-3">  {# کارت هر پست #}
+            <div class="card-body">  {# بدنه کارت پست #}
+                <h5 class="card-title">{{ post.title }}</h5>  {# عنوان پست #}
+                <p class="card-text">{{ post.content|truncatewords:50 }}</p>  {# محتوای پست - حداکثر 50 کلمه #}
+                <small class="text-muted">{{ post.created_at|date:"Y-m-d H:i" }} ({{ post.get_jalali_created_at }})</small>  {# تاریخ ایجاد پست میلادی و شمسی #}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}  {# اگر پستی وجود نداشته باشه #}
+        <p>هیچ پستی یافت نشد.</p>  {# پیام عدم وجود پست #}
+    {% endif %}
+</div>
+{% endblock %}

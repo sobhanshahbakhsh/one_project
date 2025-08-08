@@ -1,0 +1,31 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">  {# ستون تصویر محصول #}
+            {% if product.image %}  {# اگر محصول تصویر داشته باشه #}
+            <img src="{{ product.image.url }}" class="img-fluid" alt="{{ product.name }}">  {# نمایش تصویر محصول #}
+            {% else %}  {# اگر محصول تصویر نداشته باشه #}
+            <div class="bg-light p-5 text-center">
+                <h3>تصویر محصول</h3>
+                <p>تصویر موجود نیست</p>  {# نمایش پیام عدم وجود تصویر #}
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">  {# ستون اطلاعات محصول #}
+            <h2>{{ product.name }}</h2>  {# نام محصول #}
+            <p class="text-muted">دسته‌بندی: {{ product.category.name }}</p>  {# نام دسته‌بندی محصول #}
+            <p><strong>قیمت: {{ product.price }} تومان</strong></p>  {# قیمت محصول #}
+            <p><strong>موجودی: {{ product.stock }}</strong></p>  {# موجودی محصول #}
+            <p>{{ product.description }}</p>  {# توضیحات محصول #}
+            <p class="text-muted">تاریخ ایجاد: {{ product.created_at|date:"Y-m-d" }} ({{ product.get_jalali_created_at }})</p>  {# تاریخ ایجاد میلادی و شمسی #}
+            
+            <div class="mt-3">  {# دکمه‌های عملیات #}
+                <a href="{% url 'home' %}" class="btn btn-secondary">بازگشت</a>  {# لینک بازگشت به صفحه اصلی #}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

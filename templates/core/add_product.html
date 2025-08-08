@@ -1,0 +1,60 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <h2>اضافه کردن محصول جدید</h2>
+    
+    {% if messages %}  {# اگر پیام‌ای وجود داشته باشه #}
+    <div class="messages mb-3">
+        {% for message in messages %}  {# حلقه روی همه پیام‌ها #}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+            {{ message }}  {# نمایش متن پیام #}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data">  {# فرم اضافه کردن محصول با قابلیت آپلود فایل #}
+        {% csrf_token %}  {# توکن امنیتی جنگو #}
+        
+        <div class="mb-3">
+            <label for="name">نام محصول:</label>
+            <input type="text" class="form-control" id="name" name="name" required>  {# فیلد نام محصول - اجباری #}
+        </div>
+        
+        <div class="mb-3">
+            <label for="description">توضیحات:</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>  {# فیلد توضیحات - چند خطی و اجباری #}
+        </div>
+        
+        <div class="mb-3">
+            <label for="price">قیمت (تومان):</label>
+            <input type="number" class="form-control" id="price" name="price" required>  {# فیلد قیمت - عددی و اجباری #}
+        </div>
+        
+        <div class="mb-3">
+            <label for="stock">موجودی:</label>
+            <input type="number" class="form-control" id="stock" name="stock" value="0">  {# فیلد موجودی - عددی با مقدار پیش‌فرض صفر #}
+        </div>
+        
+        <div class="mb-3">
+            <label for="category">دسته‌بندی:</label>
+            <select class="form-control" id="category" name="category" required>  {# فیلد انتخاب دسته‌بندی - اجباری #}
+                <option value="">انتخاب کنید</option>
+                {% for category in categories %}  {# حلقه روی دسته‌بندی‌ها #}
+                <option value="{{ category.id }}">{{ category.name }}</option>  {# نمایش نام دسته‌بندی و ذخیره آیدی #}
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="mb-3">
+            <label for="image">تصویر محصول:</label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/*">  {# فیلد آپلود تصویر - فقط فایل‌های تصویری #}
+        </div>
+        
+        <button type="submit" class="btn btn-primary">ذخیره محصول</button>  {# دکمه ذخیره محصول #}
+        <a href="{% url 'home' %}" class="btn btn-secondary">انصراف</a>  {# لینک انصراف و بازگشت به صفحه اصلی #}
+    </form>
+</div>
+{% endblock %}

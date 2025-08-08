@@ -1,0 +1,44 @@
+{% extends 'parent/base.html' %}  {# ارث‌بری از تمپلیت پایه #}
+{% load static %}  {# بارگذاری تگ‌های استاتیک #}
+
+{% block content %}  {# شروع بلاک محتوا #}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>تایید کد</h3>
+                </div>
+                <div class="card-body">
+                    <p>کد تایید برای شماره {{ phone }} ارسال شد.</p>  {# نمایش شماره تلفن کاربر #}
+                    
+                    {% if messages %}  {# اگر پیام‌ای وجود داشته باشه #}
+                    <div class="messages mb-3">
+                        {% for message in messages %}  {# حلقه روی همه پیام‌ها #}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
+                            {{ message }}  {# نمایش متن پیام #}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post">  {# فرم تایید کد OTP #}
+                        {% csrf_token %}  {# توکن امنیتی جنگو #}
+                        
+                        <div class="mb-3">
+                            <label for="code" class="form-label">کد تایید</label>
+                            <input type="text" class="form-control" id="code" name="code" placeholder="123456" required>  {# فیلد کد تایید - اجباری #}
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">تایید</button>  {# دکمه تایید کد #}
+                    </form>
+                    
+                    <div class="mt-3">  {# لینک‌های اضافی #}
+                        <p><a href="{% url 'phone_login' %}">ارسال مجدد کد</a></p>  {# لینک برای ارسال مجدد کد #}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
